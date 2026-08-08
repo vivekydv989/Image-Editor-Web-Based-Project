@@ -1,0 +1,320 @@
+/* Basic reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, sans-serif;
+    background: var(--bg-primary-color);
+    color: var(--text-primary-color);
+}
+
+/* Main */
+main {
+    width: 100%;
+    min-height: 100vh;
+}
+
+main section {
+    width: 100%;
+    min-height: 100vh;
+    padding: var(--padding-2xl);
+    display: flex;
+    gap: var(--gutter-xl);
+}
+
+/* Left side */
+main section .left {
+    width: 72%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--gutter-lg);
+}
+
+/* Top buttons */
+main section .top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--gutter-md);
+}
+
+/* Buttons */
+.btn {
+    padding: 0.7rem 1.3rem;
+    border: 1px solid var(--border-color);
+    outline: none;
+    border-radius: var(--border-radius-md);
+    background: #20242a;
+    color: var(--text-primary-color);
+    font-size: var(--font-size-md);
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn:hover {
+    background: var(--bg-hover-color);
+    border-color: var(--border-hover-color);
+    transform: translateY(-1px);
+}
+
+/* Choose image button */
+label.btn {
+    background: var(--accent-color);
+    border-color: transparent;
+    color: white;
+}
+
+label.btn:hover {
+    background: var(--accent-hover-color);
+}
+
+/* Reset button */
+#reset-btn {
+    background: rgba(255, 77, 90, 0.12);
+    color: #ff6974;
+    border-color: rgba(255, 77, 90, 0.2);
+}
+
+#reset-btn:hover {
+    background: rgba(255, 77, 90, 0.22);
+}
+
+/* Download button */
+#download-btn {
+    background: rgba(34, 199, 122, 0.12);
+    color: #45d991;
+    border-color: rgba(34, 199, 122, 0.2);
+}
+
+#download-btn:hover {
+    background: rgba(34, 199, 122, 0.22);
+}
+
+/* Image area */
+main section .bottom {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 5 / 3;
+    min-height: 550px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: var(--border-radius-xl);
+    border: 1px solid var(--border-color);
+    background-color: #15181d;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Checkerboard background */
+main section .bottom::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.25;
+    background-image:
+        linear-gradient(45deg, #22262d 25%, transparent 25%),
+        linear-gradient(-45deg, #22262d 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #22262d 75%),
+        linear-gradient(-45deg, transparent 75%, #22262d 75%);
+    background-size: 28px 28px;
+    background-position:
+        0 0,
+        0 14px,
+        14px -14px,
+        -14px 0;
+}
+
+/* Placeholder */
+main section .bottom .placeholder {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--gutter-md);
+    color: var(--text-secondary-color);
+}
+
+main section .bottom .placeholder i {
+    font-size: 5rem;
+    color: var(--text-tertiary-color);
+}
+
+main section .bottom .placeholder p {
+    font-size: var(--font-size-lg);
+    color: var(--text-tertiary-color);
+}
+
+/* Canvas */
+canvas {
+    position: relative;
+    z-index: 3;
+    max-width: 92%;
+    max-height: 82vh;
+    display: none;
+    border-radius: 4px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* Right side */
+main section .right {
+    width: 28%;
+    padding: var(--padding-lg);
+    background: var(--bg-secondary-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-xl);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: var(--gutter-lg);
+    overflow-y: auto;
+}
+
+/* Sidebar heading */
+main section .right h2 {
+    font-size: var(--font-size-xl);
+    margin-bottom: 0.2rem;
+}
+
+/* Filters */
+main section .right .filters {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gutter-md);
+}
+
+main section .right .filter {
+    width: 100%;
+}
+
+/* Filter name */
+main section .right .filter p {
+    margin-bottom: 0.4rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary-color);
+    text-transform: capitalize;
+}
+
+/* Range input */
+main section .right .filter input {
+    width: 100%;
+    height: 18px;
+    outline: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* Slider track */
+main section .right .filter input::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 10px;
+    background: #3a3f47;
+}
+
+/* Slider button */
+main section .right .filter input::-webkit-slider-thumb {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    margin-top: -6px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    border: 3px solid var(--bg-secondary-color);
+    box-shadow: 0 0 0 1px var(--accent-color);
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+main section .right .filter input::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+/* Presets */
+.presets {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--gutter-sm);
+}
+
+/* Preset buttons */
+.presets .btn {
+    width: 100%;
+    padding: 0.6rem 0.5rem;
+    font-size: 0.8rem;
+    background: #20242a;
+    text-transform: capitalize;
+}
+
+.presets .btn:hover {
+    background: rgba(124, 92, 255, 0.15);
+    border-color: rgba(124, 92, 255, 0.4);
+    color: #aa9aff;
+}
+
+/* Scrollbar */
+main section .right::-webkit-scrollbar {
+    width: 5px;
+}
+
+main section .right::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+main section .right::-webkit-scrollbar-thumb {
+    background: #363b44;
+    border-radius: 10px;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+    main section {
+        flex-direction: column;
+    }
+
+    main section .left,
+    main section .right {
+        width: 100%;
+    }
+
+    main section .right {
+        max-height: none;
+    }
+}
+
+@media (max-width: 600px) {
+    main section {
+        padding: 1rem;
+        gap: 1rem;
+    }
+
+    main section .top {
+        flex-wrap: wrap;
+    }
+
+    main section .bottom {
+        min-height: 400px;
+    }
+
+    main section .right {
+        padding: 1rem;
+    }
+
+    .btn {
+        padding: 0.6rem 1rem;
+        font-size: 0.85rem;
+    }
+}
